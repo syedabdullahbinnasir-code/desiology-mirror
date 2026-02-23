@@ -8,14 +8,23 @@ This project is not yet a Git repo. To connect it to GitHub and push the **cresc
 cd "c:\Users\My Pc\Downloads\crescent-enterprises-homepage"
 ```
 
-## 2. Initialize Git and add remote
+## 2. Set Git user for this project (optional but recommended)
+
+Use your GitHub name and email so commits are attributed correctly. These apply only to this repo:
+
+```powershell
+git config user.name "Your Name"
+git config user.email "your-email@example.com"
+```
+
+## 3. Initialize Git and add remote
 
 ```powershell
 git init
 git remote add origin https://github.com/hamzabbasi0/desiology.git
 ```
 
-## 3. Create crescent branch and push
+## 4. Create crescent branch and push
 
 ```powershell
 git checkout -b crescent

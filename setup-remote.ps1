@@ -1,4 +1,4 @@
-# Run in PowerShell from project root to init git, add desiology remote, create crescent branch, and push
+# Run in PowerShell from project root to init git, set user, add desiology remote, create crescent branch, and push
 Set-Location $PSScriptRoot
 
 if (Test-Path .git) {
@@ -6,6 +6,23 @@ if (Test-Path .git) {
 } else {
     git init
     Write-Host "Git initialized."
+}
+
+# Set username and email for this project only (if not already set)
+$currentName = git config user.name 2>$null
+$currentEmail = git config user.email 2>$null
+if (-not $currentName -or -not $currentEmail) {
+    Write-Host "`nSet Git user for this project (used for commits):"
+    if (-not $currentName) {
+        $name = Read-Host "Your name"
+        if ($name) { git config user.name $name; Write-Host "user.name set." }
+    }
+    if (-not $currentEmail) {
+        $email = Read-Host "Your email"
+        if ($email) { git config user.email $email; Write-Host "user.email set." }
+    }
+} else {
+    Write-Host "Git user: $currentName <$currentEmail>"
 }
 
 $remote = git remote get-url origin 2>$null
